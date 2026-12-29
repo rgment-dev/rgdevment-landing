@@ -17,11 +17,14 @@ const RELATIVE_LINK_RE = /(?<!!\[[^\]]*)\]\((\/[^)\s]*)(?=[\s)])/g;
 const RELATIVE_IMAGE_RE = /(!\[[^\]]*\]\()(\/[^)\s]*)(?=[\s)])/g;
 
 const LIST_ITEM_RE = /^[ \t]*[-*+][ \t]+.*$/gm;
-const BARE_URL_RE = /(?<!\]\(<?)(?<!\[)<?(https?:\/\/[^\s<>()[\]]*[^\s<>()[\].,;:!?'"*_])>?/gi;
+const LINK_OR_BARE_URL_RE =
+  /!?\[(?:[^[\]]|!?\[[^[\]]*\]\([^)\r\n]*\))*\]\([^)\r\n]*\)|<?(https?:\/\/(?:[^\s<>()[\]]|\([^\s<>()[\]]*\))*(?:[^\s<>()[\].,;:!?'"*_]|\([^\s<>()[\]]*\)))>?/gi;
 
 function linkBareUrls(text) {
   return text.replace(LIST_ITEM_RE, (line) =>
-    line.replace(BARE_URL_RE, (_, url) => `[${url.replace(/^https?:\/\//i, "").replace(/\/$/, "")}](${url})`),
+    line.replace(LINK_OR_BARE_URL_RE, (found, url) =>
+      url ? `[${url.replace(/^https?:\/\//i, "").replace(/\/$/, "")}](${url})` : found,
+    ),
   );
 }
 
