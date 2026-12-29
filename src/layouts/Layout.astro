@@ -14,7 +14,7 @@ import { NEWS_FEED, NEWS_PATH, hasNews } from "../content/news";
 import { privacyPath } from "../content/privacy";
 import { termsPath } from "../content/terms";
 import { MAIN } from "../hosts";
-import { AUTHOR, DOMAIN, GITHUB_LOGIN, HOME_PRODUCT, LOCALES, PERSON_ID, WEBSITE_ID, canonical, href, mainHref, type Locale } from "../site";
+import { AUTHOR, DOMAIN, GITHUB_LOGIN, X_LOGIN, HOME_PRODUCT, LOCALES, PERSON_ID, WEBSITE_ID, canonical, href, mainHref, type Locale } from "../site";
 
 interface Props {
   title: string;
@@ -98,7 +98,7 @@ const jsonLd = JSON.stringify({
 
 const socials = [
   { icon: "github", href: AUTHOR.github, label: `GitHub (${GITHUB_LOGIN})` },
-  { icon: "x", href: AUTHOR.x, label: `X (@${AUTHOR.handle})` },
+  { icon: "x", href: AUTHOR.x, label: `X (@${X_LOGIN})` },
   { icon: "bluesky", href: AUTHOR.bluesky, label: `Bluesky (@${new URL(AUTHOR.bluesky).pathname.split("/").pop()})` },
   { icon: "reddit", href: AUTHOR.reddit, label: `Reddit (u/${AUTHOR.handle})` },
 ] as const;
@@ -184,8 +184,8 @@ const say = es
     {modified && <meta property="article:modified_time" content={modified} />}
     {(published || modified) && <meta property="article:author" content={AUTHOR.name} />}
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@rgdevment" />
-    <meta name="twitter:creator" content="@rgdevment" />
+    <meta name="twitter:site" content={`@${X_LOGIN}`} />
+    <meta name="twitter:creator" content={`@${X_LOGIN}`} />
     <meta name="twitter:title" content={full} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={social} />

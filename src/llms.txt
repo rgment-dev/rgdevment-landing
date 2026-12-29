@@ -45,6 +45,6 @@ Built from each project's own help pages, in English and Spanish.
 ## Source
 
 - [GitHub](https://github.com/rgment-dev)
-- [X](https://x.com/rgdevment)
+- [X](https://x.com/rgment_dev)
 - [Bluesky](https://bsky.app/profile/rgment.dev)
 - [Reddit](https://www.reddit.com/user/rgdevment/)
