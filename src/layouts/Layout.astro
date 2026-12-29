@@ -87,7 +87,7 @@ const site: Record<string, unknown>[] = [
     description: AUTHOR.about,
     knowsAbout: AUTHOR.knows,
     alumniOf: { "@type": "CollegeOrUniversity", name: AUTHOR.alumniOf },
-    sameAs: [AUTHOR.github, AUTHOR.x, AUTHOR.bluesky, AUTHOR.mastodon, AUTHOR.reddit, AUTHOR.coffee],
+    sameAs: [AUTHOR.github, AUTHOR.x, AUTHOR.bluesky, AUTHOR.reddit, AUTHOR.coffee],
   },
 ];
 const extra = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
@@ -100,7 +100,6 @@ const socials = [
   { icon: "github", href: AUTHOR.github, label: `GitHub (${GITHUB_LOGIN})` },
   { icon: "x", href: AUTHOR.x, label: `X (@${AUTHOR.handle})` },
   { icon: "bluesky", href: AUTHOR.bluesky, label: `Bluesky (@${new URL(AUTHOR.bluesky).pathname.split("/").pop()})` },
-  { icon: "mastodon", href: AUTHOR.mastodon, label: `Mastodon (@${AUTHOR.handle}@mastodon.social)` },
   { icon: "reddit", href: AUTHOR.reddit, label: `Reddit (u/${AUTHOR.handle})` },
 ] as const;
 

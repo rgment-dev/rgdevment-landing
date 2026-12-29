@@ -13,7 +13,6 @@ export const AUTHOR = {
   github: "https://github.com/rgment-dev",
   x: "https://x.com/rgdevment",
   bluesky: "https://bsky.app/profile/rgment.dev",
-  mastodon: "https://mastodon.social/@rgdevment",
   reddit: "https://www.reddit.com/user/rgdevment/",
   coffee: "https://buymeacoffee.com/rgdevment",
   avatar: "https://rgment.dev/avatar-mario.webp",

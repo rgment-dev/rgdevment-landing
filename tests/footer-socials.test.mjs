@@ -6,9 +6,10 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf
 
 const URLS = {
   bluesky: "https://bsky.app/profile/rgment.dev",
-  mastodon: "https://mastodon.social/@rgdevment",
   reddit: "https://www.reddit.com/user/rgdevment/",
 };
+
+const GONE = /linkedin|mastodon/i;
 
 describe("footer socials", () => {
   const site = read("src/site.ts");
@@ -20,17 +21,17 @@ describe("footer socials", () => {
     }
   });
 
-  it("lists the new profiles in the Person sameAs, without LinkedIn", () => {
+  it("lists the new profiles in the Person sameAs, without the ones that are gone", () => {
     const sameAs = layout.match(/sameAs:\s*\[([^\]]*)\]/)?.[1] ?? "";
-    assert.ok(!sameAs.includes("linkedin"));
-    for (const key of ["bluesky", "mastodon", "reddit"]) {
+    assert.doesNotMatch(sameAs, GONE);
+    for (const key of ["bluesky", "reddit"]) {
       assert.ok(sameAs.includes(`AUTHOR.${key}`), `sameAs lacks AUTHOR.${key}`);
     }
   });
 
-  it("no longer mentions LinkedIn anywhere in the sources", () => {
-    for (const file of ["src/site.ts", "src/layouts/Layout.astro", "src/components/PortfolioPage.astro", "src/content/portfolio.ts", "src/llms.txt", "src/llms-es.txt"]) {
-      assert.ok(!/linkedin/i.test(read(file)), `${file} mentions LinkedIn`);
+  it("mentions no network that is gone in the sources", () => {
+    for (const file of ["src/site.ts", "src/layouts/Layout.astro", "src/components/PortfolioPage.astro", "src/components/Icon.astro", "src/content/portfolio.ts", "src/llms.txt", "src/llms-es.txt"]) {
+      assert.doesNotMatch(read(file), GONE, file);
     }
   });
 
@@ -41,9 +42,9 @@ describe("footer socials", () => {
     }
   });
 
-  it("renders exactly 5 rel=me footer links in the built home", { skip: !existsSync(new URL("../dist/index.html", import.meta.url)) }, () => {
+  it("renders exactly 4 rel=me footer links in the built home", { skip: !existsSync(new URL("../dist/index.html", import.meta.url)) }, () => {
     const html = read("dist/index.html");
     const footer = html.slice(html.indexOf("<footer"), html.indexOf("</footer>"));
-    assert.equal(footer.match(/<a [^>]*rel="me noopener"/g)?.length, 5);
+    assert.equal(footer.match(/<a [^>]*rel="me noopener"/g)?.length, 4);
   });
 });
