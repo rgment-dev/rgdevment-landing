@@ -16,6 +16,15 @@ const LOCAL_IMAGE_INLINE_RE = /!\[[^\]]*\]\(\.\/[^)\r\n]+\)/g;
 const RELATIVE_LINK_RE = /(?<!!\[[^\]]*)\]\((\/[^)\s]*)(?=[\s)])/g;
 const RELATIVE_IMAGE_RE = /(!\[[^\]]*\]\()(\/[^)\s]*)(?=[\s)])/g;
 
+const LIST_ITEM_RE = /^[ \t]*[-*+][ \t]+.*$/gm;
+const BARE_URL_RE = /(?<!\]\(<?)(?<!\[)<?(https?:\/\/[^\s<>()[\]]*[^\s<>()[\].,;:!?'"*_])>?/gi;
+
+function linkBareUrls(text) {
+  return text.replace(LIST_ITEM_RE, (line) =>
+    line.replace(BARE_URL_RE, (_, url) => `[${url.replace(/^https?:\/\//i, "").replace(/\/$/, "")}](${url})`),
+  );
+}
+
 export function normalizeOwnHttps(text) {
   return String(text ?? "").replace(OWN_HTTP_RE, "https://$1");
 }
@@ -143,7 +152,7 @@ export function cleanMarkdownForLlms(markdown, options = {}) {
       out = out.replace(LOCAL_IMAGE_LINE_RE, "").replace(LOCAL_IMAGE_INLINE_RE, "");
     }
 
-    return out
+    const plain = out
       .replace(HTML_ANCHOR_RE, (_, href, label) => `[${label.trim()}](${href.trim()})`)
       .replace(HTML_STRONG_RE, (_, inner) => `**${inner.trim()}**`)
       .replace(HTML_EM_RE, (_, inner) => `*${inner.trim()}*`)
@@ -151,6 +160,7 @@ export function cleanMarkdownForLlms(markdown, options = {}) {
       .replace(HTML_LI_OPEN_RE, "- ")
       .replace(HTML_BLOCK_BREAK_RE, "\n")
       .replace(RAW_HTML_TAG_RE, "");
+    return linkBareUrls(plain);
   });
 
   return cleaned

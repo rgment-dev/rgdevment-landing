@@ -72,6 +72,33 @@ describe("llms-helpers", () => {
     assert.deepEqual(findLlmsMarkupIssues(cleaned), []);
   });
 
+  it("turns bare URLs of list items into links and leaves links, images, code and prose as they were", () => {
+    const cleaned = cleanMarkdownForLlms(
+      [
+        "- The guide is at https://plugins.tisty.app/",
+        "- Read it (https://rgment.dev/guides/), then <https://www.tisty.app/docs/>.",
+        "- [Docs](https://www.tisty.app/docs/) and [https://rgment.dev/](https://rgment.dev/)",
+        "- [![Badge](https://www.tisty.app/badge.svg)](https://www.tisty.app/)",
+        "- `curl https://www.tisty.app/`",
+        "",
+        "Source: https://www.tisty.app/docs/",
+      ].join("\n"),
+    );
+    assert.equal(
+      cleaned,
+      [
+        "- The guide is at [plugins.tisty.app](https://plugins.tisty.app/)",
+        "- Read it ([rgment.dev/guides](https://rgment.dev/guides/)), then [www.tisty.app/docs](https://www.tisty.app/docs/).",
+        "- [Docs](https://www.tisty.app/docs/) and [https://rgment.dev/](https://rgment.dev/)",
+        "- [![Badge](https://www.tisty.app/badge.svg)](https://www.tisty.app/)",
+        "- `curl https://www.tisty.app/`",
+        "",
+        "Source: https://www.tisty.app/docs/",
+      ].join("\n"),
+    );
+    assert.deepEqual(findLlmsMarkupIssues(cleaned), []);
+  });
+
   it("strips local relative images when stripLocalImages is enabled", () => {
     const input = [
       "Intro paragraph.",
