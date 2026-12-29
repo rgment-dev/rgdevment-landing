@@ -2,6 +2,8 @@
 
 > Free, open source desktop programs for Windows and macOS, built by Mario Hidalgo (rgdevment). No account, no ads, no paid tier. What each one keeps stays on the user's own disk, unless they sync it, share it or let an agent read it in Tisty.
 
+Mario Hidalgo is a computer engineer and senior full-stack developer in Chile, building software since 2008.
+
 Motto: software out of conviction, not subscription.
 
 ## Tools

@@ -39,9 +39,14 @@ const day = (iso: string) => {
 const escape = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 const glow = say.about
-  .split(/\s+/)
-  .map((word) => `<span class="pf-w${say.hot.includes(word) ? " pf-hot" : ""}">${escape(word)}</span>`)
-  .join(" ");
+  .split("\n\n")
+  .map((part) =>
+    part
+      .split(/\s+/)
+      .map((word) => `<span class="pf-w${say.hot.includes(word) ? " pf-hot" : ""}">${escape(word)}</span>`)
+      .join(" "),
+  )
+  .join("<br><br>");
 
 function odometer(value: number) {
   const text = grouped(value);
@@ -221,8 +226,10 @@ const schema = {
           </div>
           <div class="card p-5 sm:p-6">
             <h3 class="eyebrow">{say.study.eyebrow}</h3>
-            <p class="mt-2 font-semibold leading-snug text-fg">{say.study.degree}</p>
-            <p class="mt-2 text-sm text-muted">{say.study.school}</p>
+            <p class="mt-2 font-semibold leading-snug text-fg">{say.study.engineer}</p>
+            <p class="mt-4 font-semibold leading-snug text-fg">{say.study.degree}</p>
+            <p class="mt-1 text-sm text-muted">{say.study.school}</p>
+            <p class="mt-4 text-sm text-body">{say.study.also}</p>
           </div>
         </div>
       </div>
