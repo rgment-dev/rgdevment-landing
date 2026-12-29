@@ -121,7 +121,7 @@ function buildHtml({
     `<meta property="og:image:height" content="${ogHeight}">`,
     `<meta property="og:locale" content="${locale}">`,
     '<meta name="twitter:card" content="summary_large_image">',
-    '<meta name="twitter:creator" content="@rgdevment">',
+    '<meta name="twitter:creator" content="@rgment_dev">',
     extraHead,
     ldScript,
     "</head>",

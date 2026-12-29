@@ -7,7 +7,7 @@ import { APPS, github, level, ownLanguages, type App } from "../content/github";
 import { IN_TODAYS_APPS, LANGUAGES_ALSO, LANGUAGES_I_WORK_IN, PORTFOLIO } from "../content/portfolio";
 import { PRODUCTS, words } from "../content/products";
 import { homeOf } from "../hosts";
-import { AUTHOR, GITHUB_LOGIN, PERSON_ID, WEBSITE_ID, canonical, href, type Locale } from "../site";
+import { AUTHOR, GITHUB_LOGIN, X_LOGIN, PERSON_ID, WEBSITE_ID, canonical, href, type Locale } from "../site";
 
 interface Props {
   locale: Locale;
@@ -442,7 +442,7 @@ const schema = {
           </li>
           <li>
             <a class="flex items-center gap-3 rounded-2xl border border-night-line bg-night-soft px-4 py-3.5 transition-colors hover:border-stone-600" href={AUTHOR.x} rel="noopener">
-              <span class="flex-1 text-white">X</span><span class="text-sm text-stone-400">@{AUTHOR.handle}</span>
+              <span class="flex-1 text-white">X</span><span class="text-sm text-stone-400">@{X_LOGIN}</span>
             </a>
           </li>
           <li>

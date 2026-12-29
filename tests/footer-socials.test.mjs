@@ -5,6 +5,7 @@ import { describe, it } from "node:test";
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
 const URLS = {
+  x: "https://x.com/rgment_dev",
   bluesky: "https://bsky.app/profile/rgment.dev",
   reddit: "https://www.reddit.com/user/rgdevment/",
 };
@@ -24,7 +25,7 @@ describe("footer socials", () => {
   it("lists the new profiles in the Person sameAs, without the ones that are gone", () => {
     const sameAs = layout.match(/sameAs:\s*\[([^\]]*)\]/)?.[1] ?? "";
     assert.doesNotMatch(sameAs, GONE);
-    for (const key of ["bluesky", "reddit"]) {
+    for (const key of ["x", "bluesky", "reddit"]) {
       assert.ok(sameAs.includes(`AUTHOR.${key}`), `sameAs lacks AUTHOR.${key}`);
     }
   });

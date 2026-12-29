@@ -11,7 +11,7 @@ export const AUTHOR = {
   name: "Mario Hidalgo",
   handle: "rgdevment",
   github: "https://github.com/rgment-dev",
-  x: "https://x.com/rgdevment",
+  x: "https://x.com/rgment_dev",
   bluesky: "https://bsky.app/profile/rgment.dev",
   reddit: "https://www.reddit.com/user/rgdevment/",
   coffee: "https://buymeacoffee.com/rgdevment",
@@ -22,8 +22,9 @@ export const AUTHOR = {
   alumniOf: "La Salle, Universitat Ramon Llull",
 };
 
-/// The GitHub account name is read from the profile address; `handle` is the name everywhere else.
+/// The GitHub and X account names are read from the profile address; `handle` is the name everywhere else.
 export const GITHUB_LOGIN = new URL(AUTHOR.github).pathname.slice(1);
+export const X_LOGIN = new URL(AUTHOR.x).pathname.slice(1);
 
 /// The English pages live at the root and Spanish under /es/, so a path is built once here
 /// rather than in every template that needs to point at its twin.
