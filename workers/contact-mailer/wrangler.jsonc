@@ -4,5 +4,5 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
   "preview_urls": false,
-  "send_email": [{ "name": "EMAIL" }]
+  "vars": { "SMTP_HOST": "smtp.migadu.com", "SMTP_PORT": "465" }
 }
