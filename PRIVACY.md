@@ -1,6 +1,6 @@
 # Privacy policy
 
-**Last updated:** November 8, 2026
+**Last updated:** December 29, 2026
 
 This policy covers the websites built from this repository: rgment.dev,
 www.tisty.app, www.tabear.app and www.copanda.app. Each app has its own
@@ -38,4 +38,4 @@ sites, which have their own policies.
 
 ## Contact
 
-<github@apirest.cl>
+<rgment@tisty.app>
