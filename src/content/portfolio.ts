@@ -22,7 +22,7 @@ export type PortfolioWords = {
   aboutTitle: string;
   about: string;
   hot: string[];
-  study: { eyebrow: string; degree: string; school: string };
+  study: { eyebrow: string; engineer: string; degree: string; school: string; also: string };
   trajectory: { title: string; jobs: Job[]; earlierLabel: string; earlier: string };
   figures: { experience: string; releases: string; streak: string; years: string };
   projects: { eyebrow: string; title: string; lede: string; code: string; others: string; all: (n: number) => string; archived: string; shotAlt: Record<string, string> };
@@ -102,12 +102,14 @@ export const PORTFOLIO: Record<Locale, PortfolioWords> = {
     aboutEyebrow: "Quién soy",
     aboutTitle: "Sobre mí",
     about:
-      "Construyo herramientas en los ratos que me deja el día a día, casi siempre porque primero las necesité yo. Me gusta el software que no pide cuenta ni sube tus datos a una nube ajena, y que se puede leer entero: oficio, código abierto y archivos que siguen siendo tuyos.",
-    hot: ["oficio,", "código", "abierto", "tuyos."],
+      "Soy ingeniero en informática y desarrollador Full Stack Senior; hago software desde 2008. He liderado equipos y combino mi trabajo principal con proyectos freelance y código abierto.\n\nTisty, TaBear y CoPanda empezaron como herramientas para mí. Durante años pagué por apps parecidas, hasta que decidí hacer las mías. Hoy están pulidas y las comparto, gratis y con el código a la vista.\n\nVengo del backend, y Rust empezó como una afición. La IA me ayudó a dar ese salto; la uso como una herramienta más, sin casarme con ninguna.",
+    hot: ["mías.", "pulidas", "gratis", "afición."],
     study: {
       eyebrow: "Formación",
+      engineer: "Ingeniero en Informática",
       degree: "Máster Universitario en Desarrollo Web de Aplicaciones de Alto Rendimiento",
       school: "La Salle · Universitat Ramon Llull, Barcelona · 2018",
+      also: "Además: dirección estratégica de desarrollo de software, análisis de sistemas y análisis de datos.",
     },
     trajectory: {
       title: "Trayectoria",
@@ -216,12 +218,14 @@ export const PORTFOLIO: Record<Locale, PortfolioWords> = {
     aboutEyebrow: "Who I am",
     aboutTitle: "About me",
     about:
-      "I build tools in the time my day-to-day leaves me, almost always because I needed them first. I like software that asks for no account and doesn't upload your data to someone else's cloud, and that can be read end to end: craft, open source and files that stay yours.",
-    hot: ["craft,", "open", "source", "yours."],
+      "I'm a computer engineer and senior full-stack developer, building software since 2008. I've led teams, and I combine my main job with freelance work and open source.\n\nTisty, TaBear and CoPanda started as tools for myself. For years I paid for similar apps, until I decided to make my own. Today they're polished and I share them, free and with the code in plain sight.\n\nI come from the backend, and Rust began as a hobby. AI helped me make that leap; I use it as one more tool, without being tied to any.",
+    hot: ["own.", "polished", "free", "hobby."],
     study: {
       eyebrow: "Education",
+      engineer: "Computer Engineer",
       degree: "Master's degree in High-Performance Web Application Development",
       school: "La Salle, Ramon Llull University, Barcelona · 2018",
+      also: "Also: strategic software development management, systems analysis and data analysis.",
     },
     trajectory: {
       title: "Experience",

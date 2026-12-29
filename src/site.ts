@@ -18,7 +18,7 @@ export const AUTHOR = {
   coffee: "https://buymeacoffee.com/rgdevment",
   avatar: "https://rgment.dev/avatar-mario.webp",
   role: "Full-stack developer",
-  about: "Full-stack developer in Chile working across backend, web and desktop, and building Tisty, TaBear and CoPanda, free and open source desktop apps for Windows and macOS.",
+  about: "Computer engineer and senior full-stack developer in Chile, building software since 2008 across backend, web and desktop. Builds Tisty, TaBear and CoPanda, free and open source desktop apps.",
   knows: ["Full-stack development", "Software architecture", "Rust", "Java", "Node.js", "Go", "C++", "Kotlin", "Desktop applications", "Model Context Protocol"],
   alumniOf: "La Salle, Universitat Ramon Llull",
 };
