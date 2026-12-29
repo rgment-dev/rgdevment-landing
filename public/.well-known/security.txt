@@ -1,5 +1,5 @@
 Contact: https://github.com/rgment-dev/rgdevment-landing/security/advisories/new
-Contact: mailto:github@apirest.cl
+Contact: mailto:rgment@tisty.app
 Expires: 2027-12-06T00:00:00Z
 Preferred-Languages: en, es
 Policy: https://github.com/rgment-dev/rgdevment-landing/blob/main/SECURITY.md
