@@ -16,7 +16,7 @@ jobs:
       actions: write
       contents: read
       pull-requests: write
-    uses: rgment-dev/cla-signatures/.github/workflows/cla.yml@a5ff1418ee2fd0c22348538513a1c6d3e1a31519
+    uses: rgment-dev/cla-signatures/.github/workflows/cla.yml@627a5cb58c5113279fd9bc3e71a4c802ccffc22d
     with:
       project: rgdevment-landing
       document-url: https://github.com/rgment-dev/rgdevment-landing/blob/main/CLA.md
